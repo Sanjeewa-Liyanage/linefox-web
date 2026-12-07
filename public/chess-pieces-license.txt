@@ -1,0 +1,6 @@
+Chess piece geometry adapted from A Beautiful Game.
+Original model: MaterialX Project / Academy Software Foundation (2020).
+glTF conversion: Ed Mackey (2022).
+Source: https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ABeautifulGame
+License: Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
+Changes: selected chess-piece geometry was extracted; original materials and textures were removed and replaced with custom materials.
