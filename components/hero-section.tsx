@@ -73,9 +73,6 @@ export function HeroSection() {
     <div className="hero-bg" aria-hidden="true"><div className="hero-grid" /><div className="hero-glow" /></div>
 
     <div className={`hero-stage ${ready ? 'is-ready' : ''}`} aria-hidden="true">
-      <div className="stage-fallback">
-        {services.map((s, i) => <img key={s.id} src={s.image} alt="" className={i === index ? 'is-active' : ''} />)}
-      </div>
       {webgl && <div className="stage-canvas"><ChessBoard3D visible={visible} selected={index} positions={positions} onSelect={select} onMove={move} onReady={onReady} onError={onError} /></div>}
     </div>
 
