@@ -1,9 +1,9 @@
 'use client'
 
-import { useEffect, useRef, useState, type FormEvent, type MouseEvent as ReactMouseEvent, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type MouseEvent as ReactMouseEvent, type ReactNode } from 'react'
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'motion/react'
 import { ArrowRight, ArrowUpRight, Brain, Eye, Mail, Phone, Target } from 'lucide-react'
-import { brand, openings, projects, services, type Project } from '@/lib/site'
+import { brand, openings, projects, services, type Project, type Service } from '@/lib/site'
 import { discussService, pieceIcons } from './hero-section'
 
 const ease = [.22, 1, .36, 1] as const
@@ -26,7 +26,7 @@ function Marquee() {
   return <div className="marquee" aria-hidden="true"><div className="marquee-track">{row}{row}</div></div>
 }
 
-/* ───────────── Services bento ───────────── */
+/* ───────────── Tilt card ───────────── */
 function TiltCard({ children, className, onClick }: { children: ReactNode; className?: string; onClick?: () => void }) {
   const ref = useRef<HTMLDivElement>(null)
   const reduced = useReducedMotion()
@@ -42,31 +42,38 @@ function TiltCard({ children, className, onClick }: { children: ReactNode; class
   return <div ref={ref} className={`tilt-card ${className ?? ''}`} onMouseMove={onMove} onMouseLeave={onLeave} onClick={onClick}>{children}</div>
 }
 
+/* ───────────── Services (cards that stack while scrolling) ───────────── */
+function ServiceCard({ service: s, index, progress }: { service: Service; index: number; progress: MotionValue<number> }) {
+  const reduced = useReducedMotion()
+  const Icon = pieceIcons[s.piece]
+  const behind = services.length - 1 - index
+  // Each card eases back a little as the ones after it land on top.
+  const scale = useTransform(progress, [index / services.length, 1], [1, reduced ? 1 : 1 - behind * .025])
+  return <div className="deck-slot" style={{ '--i': index } as CSSProperties}>
+    <motion.article className="deck-card" style={{ scale }}>
+      <div className="deck-intro">
+        <div className="deck-glyph" aria-hidden="true"><Icon size={340} strokeWidth={.5} /></div>
+        <span className="deck-piece"><Icon size={18} strokeWidth={1.6} /> {s.name}</span>
+        <h3>{s.pageTitle}</h3>
+        <p className="deck-trait">{s.trait}</p>
+        <p className="deck-desc">{s.description}</p>
+        <a href="#contact" className="button button-primary" onClick={() => discussService(s.id)}>Discuss {s.name} <ArrowUpRight size={18} /></a>
+      </div>
+      <ul className="deck-list">
+        {s.includes.map(item => <li key={item.name}><h4>{item.name}</h4><p>{item.description}</p></li>)}
+      </ul>
+    </motion.article>
+  </div>
+}
+
 function Services() {
+  const deck = useRef<HTMLDivElement>(null)
+  const { scrollYProgress } = useScroll({ target: deck, offset: ['start start', 'end end'] })
   return <section className="section services" id="services">
     <div className="shell">
-      <SectionHead kicker="YOUR PIECES" title={<>Seven pieces.<br /><em className="serif">One strategy.</em></>} aside="Every service has a role on the board. Alone they're useful — together they win games. Hover a piece to see how it plays." />
-      <div className="bento">
-        {services.map((s, i) => {
-          const Icon = pieceIcons[s.piece]
-          return <Reveal key={s.id} delay={(i % 4) * .06} className={`bento-cell cell-${i}`}>
-            <TiltCard className="service-card">
-              <div className="card-glyph" aria-hidden="true"><Icon size={i === 0 ? 260 : 150} strokeWidth={.6} /></div>
-              <div className="card-top"><span className="card-num">{String(i + 1).padStart(2, '0')}</span><span className="card-piece"><Icon size={16} strokeWidth={1.6} /> {s.pieceName}</span></div>
-              <div className="card-body">
-                <p className="card-trait">{s.trait}</p>
-                <h3>{s.name}</h3>
-                <p className="card-desc">{s.description}</p>
-                <div className="card-tags">{s.focus.map(f => <span key={f}>{f}</span>)}</div>
-                <a href="#contact" className="card-link" onClick={() => discussService(s.id)}>Make this move <ArrowUpRight size={16} /></a>
-              </div>
-            </TiltCard>
-          </Reveal>
-        })}
-        <Reveal delay={.2} className="bento-cell cell-cta">
-          <a href="#openings" className="cta-card"><span>Not sure which piece to play?</span><strong>Find your opening <ArrowRight size={20} /></strong></a>
-        </Reveal>
-      </div>
+      <SectionHead kicker="YOUR PIECES" title={<>Four pieces.<br /><em className="serif">One strategy.</em></>} aside="Every service has a role on the board. Alone they're useful — together they win games. Keep scrolling to see what each one can do." />
+      <div className="deck" ref={deck}>{services.map((s, i) => <ServiceCard key={s.id} service={s} index={i} progress={scrollYProgress} />)}</div>
+      <Reveal delay={.1}><a href="#openings" className="cta-card"><span>Not sure which piece to play?</span><strong>Find your opening <ArrowRight size={20} /></strong></a></Reveal>
     </div>
   </section>
 }
@@ -174,7 +181,7 @@ function About() {
       <div className="principles">
         {principles.map((p, i) => <Reveal key={p.title} delay={i * .1}><TiltCard className="principle"><p.icon size={26} strokeWidth={1.4} /><h3>{p.title}</h3><p>{p.copy}</p></TiltCard></Reveal>)}
       </div>
-      <Reveal className="about-services"><p>LINEFOX offers digital marketing, social media management, web design and development, consulting, logo design, AI solutions and IoT solutions.</p></Reveal>
+      <Reveal className="about-services"><p>LINEFOX offers digital marketing, web development, AI solutions and IoT solutions.</p></Reveal>
     </div>
   </section>
 }

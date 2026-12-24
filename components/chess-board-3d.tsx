@@ -127,10 +127,10 @@ function ServicePiece({ index, nodes, mats, square, selected, hovered, reduced, 
       <PieceMesh nodes={nodes} type={service.piece} material={selected ? mats.active : hovered ? mats.hover : mats.ivory} />
       {/* generous invisible hit area so small pieces are easy to tap */}
       <mesh position={[0, .45, 0]} visible={false}><cylinderGeometry args={[.32, .32, .95, 12]} /></mesh>
-      {selected && index === 5 && <group ref={ghost} scale={.75}><PieceMesh nodes={nodes} type="queen" material={mats.ghost} /></group>}
+      {selected && service.id === 'ai-solutions' && <group ref={ghost} scale={.75}><PieceMesh nodes={nodes} type="queen" material={mats.ghost} /></group>}
     </group>
     <mesh ref={ring} rotation={[-Math.PI / 2, 0, 0]} position={[0, .015, 0]} scale={.001} material={mats.glow}><ringGeometry args={[.3, .36, 64]} /></mesh>
-    {selected && index === 6 && !reduced && <SignalRings />}
+    {selected && service.id === 'iot-solutions' && !reduced && <SignalRings />}
     {hovered && !selected && <Html position={[0, 1.55, 0]} center zIndexRange={[20, 0]} style={{ pointerEvents: 'none' }}>
       <div className="piece-tag"><b>{service.pieceName}</b><span>{service.name}</span></div>
     </Html>}

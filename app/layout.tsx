@@ -8,7 +8,7 @@ const serif = Instrument_Serif({ subsets: ['latin'], weight: '400', style: ['nor
 
 export const metadata: Metadata = {
   title: 'LINEFOX | Digital Marketing Agency — Make Your Next Move',
-  description: 'LINEFOX offers digital marketing, social media management, web design and development, consulting, logo design, AI and IoT solutions.',
+  description: 'LINEFOX offers digital marketing, web development, AI solutions and IoT solutions.',
 }
 export const viewport: Viewport = { themeColor: '#05080f' }
 
