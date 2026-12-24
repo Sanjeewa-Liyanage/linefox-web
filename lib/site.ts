@@ -1,10 +1,19 @@
+export const siteUrl = 'https://linefoxtec.com'
+
 export const brand = {
   name: 'LINEFOX',
-  logo: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-7V1m0dgkzBpe6EkLjLviBGuMMa7s3K.png',
+  logo: '/logo.png',
   phone: '+94759749532',
   email: 'linefoxinfo@gmail.com',
   whatsapp: 'https://wa.me/94759749532',
 } as const
+
+export const seo = {
+  title: 'LINEFOX | Digital Marketing, Web Development, AI & IoT',
+  description: 'LINEFOX is a digital agency for branding, SEO, social media and ads, web design and software development, AI agents and automation, and IoT solutions.',
+  /** Other ways people type the name when searching. */
+  alternateNames: ['Line Fox', 'LineFox Tec', 'linefoxtec.com'],
+}
 
 export type PieceType = 'king' | 'queen' | 'rook' | 'bishop' | 'knight' | 'pawn'
 /** [file 0-7 (a-h), rank 0-7 (1-8)] */

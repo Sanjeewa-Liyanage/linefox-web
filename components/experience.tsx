@@ -49,7 +49,7 @@ function ServiceCard({ service: s, index, progress }: { service: Service; index:
   const behind = services.length - 1 - index
   // Each card eases back a little as the ones after it land on top.
   const scale = useTransform(progress, [index / services.length, 1], [1, reduced ? 1 : 1 - behind * .025])
-  return <div className="deck-slot" style={{ '--i': index } as CSSProperties}>
+  return <div className="deck-slot" id={s.id} style={{ '--i': index } as CSSProperties}>
     <motion.article className="deck-card" style={{ scale }}>
       <div className="deck-intro">
         <div className="deck-glyph" aria-hidden="true"><Icon size={340} strokeWidth={.5} /></div>

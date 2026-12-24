@@ -79,8 +79,9 @@ em.serif, .serif { font-family: var(--font-instrument), serif; font-style: itali
 .hero-eyebrow > span:last-child { color: var(--primary); display: inline-block; }
 .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 0 0 rgba(255,121,0,.7); animation: pulse 1.8s infinite; }
 @keyframes pulse { 70% { box-shadow: 0 0 0 9px rgba(255,121,0,0); } 100% { box-shadow: 0 0 0 0 rgba(255,121,0,0); } }
-.hero-dynamic { min-height: 360px; margin-top: 26px; }
-.hero h1 { font-size: clamp(52px, 6.2vw, 98px); line-height: .98; letter-spacing: -.06em; font-weight: 600; }
+.hero h1 { margin-top: 12px; font-size: 14px; font-weight: 500; line-height: 1.5; letter-spacing: 0; color: var(--muted); }
+.hero-dynamic { min-height: 360px; margin-top: 8px; }
+.hero-title { font-family: var(--font-space), sans-serif; font-size: clamp(52px, 6.2vw, 98px); line-height: .98; letter-spacing: -.06em; font-weight: 600; }
 .word-mask { display: inline-block; overflow: hidden; margin-right: .22em; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
 .word { display: inline-block; will-change: transform; }
 .hero-trait { margin-top: 18px; font-family: var(--font-instrument), serif; font-style: italic; font-size: clamp(22px, 2.2vw, 30px); color: #ffb070; letter-spacing: -.01em; }
@@ -324,7 +325,7 @@ h2 { margin-top: 22px; font-size: clamp(44px, 5.4vw, 84px); line-height: 1; lett
   .hero-inner { order: 1; height: auto; padding: 116px 0 0; }
   .hero-copy { width: 100%; }
   .hero-dynamic { min-height: 0; }
-  .hero h1 { font-size: clamp(44px, 12.5vw, 70px); }
+  .hero-title { font-size: clamp(44px, 12.5vw, 70px); }
   .hero-lede { font-size: 14.5px; }
   .hero-actions .button { flex: 1 1 180px; }
   .hero-stage { order: 2; position: relative; inset: auto; height: 440px; margin-top: 8px; }

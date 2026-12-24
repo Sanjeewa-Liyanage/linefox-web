@@ -86,13 +86,15 @@ export function HeroSection() {
           </motion.span></AnimatePresence>
         </div>
 
+        <h1>LINEFOX: digital marketing, web development, AI &amp; IoT solutions</h1>
+
         <div className="hero-dynamic" aria-live={playing ? 'off' : 'polite'} aria-atomic="true">
           <AnimatePresence mode="wait">
             <motion.div key={service.id} initial="hidden" animate="show" exit="exit" variants={{ hidden: {}, show: { transition: { staggerChildren: reduced ? 0 : .06 } }, exit: { opacity: 0, transition: { duration: .18 } } }}>
-              <h1>
+              <p className="hero-title">
                 {words.map((w, i) => <Word key={i} reduced={!!reduced}>{w}</Word>)}
                 <Word reduced={!!reduced}><em>{last}.</em></Word>
-              </h1>
+              </p>
               <motion.p className="hero-trait" variants={fade(!!reduced)}>{service.trait}</motion.p>
               <motion.p className="hero-lede" variants={fade(!!reduced)}>{service.heroLine}</motion.p>
               <motion.ul className="hero-tags" variants={fade(!!reduced)}>{service.focus.map(f => <li key={f}>{f}</li>)}</motion.ul>
